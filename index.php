@@ -1,5 +1,15 @@
 
 <?php
+session_start();
+
+// Periksa apakah pengguna sudah login
+if (!isset($_SESSION['id_login'])) {
+    header("Location: login.php");
+    exit;
+}
+?>
+
+<?php
 require_once 'koneksi.php';
 
 // =====================================
@@ -84,6 +94,10 @@ if (!$query) {
 <a href="tambah.php">+ Tambah Produk</a>
 
 <br><br>
+<p>
+    Selamat datang, <?= e($_SESSION['username']); ?>!
+    | <a href="logout.php">Logout</a>
+</p>
 
 <p>
     Halaman <?= $halaman ?> dari <?= $totalHalaman ?>
